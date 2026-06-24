@@ -11,7 +11,10 @@
     "coverage": "vitest run --coverage",
     "sonar": "npm run coverage && npx sonar-scanner",
     "commit": "git-cz",
-    "prepare": "lefthook install"
+    "prepare": "lefthook install",
+    "postinstall": "lefthook install && node scripts/lock-lefthook.js",
+    "unlock-lefthook": "node scripts/unlock-lefthook.js",
+    "lock-lefthook": "node scripts/lock-lefthook.js"
   },
   "config": {
     "commitizen": {
@@ -32,7 +35,7 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.5",
     "eslint-plugin-solid": "^0.14.5",
-    "jsdom": "^27.0.1",
+    "jsdom": "^26.1.0",
     "lefthook": "^2.1.6",
     "prettier": "^3.8.3",
     "secretlint": "^12.3.1",
